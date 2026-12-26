@@ -14,7 +14,6 @@
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2609.34563-3b6284?style=flat-square)](https://arxiv.org/abs/2609.34563)
 [![Project](https://img.shields.io/badge/Project-Website-3b6284?style=flat-square)](https://xixiaouab.github.io/projects/ReaLVR/)
-[![Models](https://img.shields.io/badge/Models-Coming_Soon-62676e?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/MarkShaw99/ReaLVR)
 [![License](https://img.shields.io/badge/License-CC_BY--NC_4.0-62676e?style=flat-square)](LICENSE)
 
 [Quick Start](#quick-start) · [Training](#training) · [Evaluation](#evaluation) · [Data](#data) · [Citation](#citation)
@@ -37,7 +36,7 @@ and **where to apply supervision** alongside the reinforcement learning objectiv
 | Contrast relevant and mismatched visual evidence. | Use correct and wrong answers to assign credit to latent tokens. | Keep the original architecture and inference procedure. |
 
 > [!NOTE]
-> Visual supervision is used during training only. Pretrained model weights are coming soon.
+> Visual supervision is used during training only.
 
 ## Method
 
