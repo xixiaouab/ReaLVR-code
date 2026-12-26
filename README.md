@@ -219,14 +219,16 @@ Contact: [xxiao@uab.edu](mailto:xxiao@uab.edu) · [tianchz@amazon.com](mailto:ti
 ## Citation
 
 ```bibtex
-@misc{xiao2026realvr,
+@inproceedings{xiao2026realvr,
   title={Rethinking Latent Visual Reasoning: Grounding Latent Reasoning in Visual Evidence},
   author={Xiao, Xi and Zhao, Tianchen and Kim, Youngeun and Li, Zhuowei and Xu, Linghan and Wu, Jiaye and Zhang, Zheng and Xu, Xiang and Chen, Xuanbai and Tejani, Farhan and Zablocki, Jakub and Xu, Julia and Xing, Yifan},
-  year={2026},
+  booktitle={The International Conference on Learning Representations},
+  year={2027},
   eprint={2609.34563},
   archivePrefix={arXiv},
   primaryClass={cs.CV},
-  url={https://arxiv.org/abs/2609.34563}
+  url={https://arxiv.org/abs/2609.34563},
+  note={Accepted at ICLR 2027}
 }
 ```
 
