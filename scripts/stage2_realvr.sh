@@ -10,6 +10,7 @@ OUTPUT=${OUTPUT:-checkpoints/stage2}
 NNODES=${NNODES:-1}
 NODE_RANK=${NODE_RANK:-0}
 GPUS_PER_NODE=${GPUS_PER_NODE:-8}
+PER_DEVICE_TRAIN_BATCH_SIZE=${PER_DEVICE_TRAIN_BATCH_SIZE:-1}
 MASTER_ADDR=${MASTER_ADDR:-127.0.0.1}
 MASTER_PORT=${MASTER_PORT:-29500}
 
@@ -27,7 +28,7 @@ torchrun --nnodes "$NNODES" --node_rank "$NODE_RANK" --nproc_per_node "$GPUS_PER
   --output_dir "$OUTPUT" \
   --bf16 True \
   --gradient_checkpointing True \
-  --per_device_train_batch_size 1 \
+  --per_device_train_batch_size "$PER_DEVICE_TRAIN_BATCH_SIZE" \
   --gradient_accumulation_steps 1 \
   --num_generations 8 \
   --temperature 0.6 \

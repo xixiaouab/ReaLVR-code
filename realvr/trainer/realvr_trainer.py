@@ -67,6 +67,13 @@ class ReaLVRTrainer(Trainer):
         global_batch = args.per_device_train_batch_size * self.accelerator.num_processes
         if global_batch % self.num_generations != 0:
             raise ValueError(f"Global batch {global_batch} is not divisible by num_generations {self.num_generations}.")
+        if args.evidence_weight > 0 and global_batch // self.num_generations < 2:
+            raise ValueError(
+                "ReaLVR evidence supervision requires at least 2 prompt groups per global rollout batch "
+                "(per_device_train_batch_size * world_size >= 2 * num_generations). "
+                "With 8 GPUs and num_generations=8, use per_device_train_batch_size=2 or at least 16 GPUs; "
+                "gradient accumulation does not add negative prototypes."
+            )
         set_seed(args.seed, device_specific=True)
         tokenizer = processing_class.tokenizer
         self.generation_config = GenerationConfig(

@@ -87,9 +87,24 @@ OUTPUT=checkpoints/stage1 bash scripts/stage1_sft.sh
 
 ### Stage 2 · Evidence-Grounded GRPO
 
-Continue from your Stage-1 checkpoint:
+Continue from your Stage-1 checkpoint. Evidence supervision requires at least two prompt groups
+in each global rollout batch:
+`per_device_train_batch_size * world_size / num_generations >= 2`.
+Gradient accumulation does not enlarge this negative-prototype pool.
+
+For one node with eight GPUs and `num_generations=8`, use batch size 2 per GPU:
 
 ```bash
+PER_DEVICE_TRAIN_BATCH_SIZE=2 MODEL=checkpoints/stage1 DATA=data/stage2.json IMAGE_FOLDER=data/images \
+OUTPUT=checkpoints/stage2 bash scripts/stage2_realvr.sh
+```
+
+Alternatively, use two nodes with eight GPUs each and batch size 1 per GPU. Set `NODE_RANK=0`
+on the first node and `NODE_RANK=1` on the second, and set the same `MASTER_ADDR` (the first
+node's address) on both before running:
+
+```bash
+NNODES=2 GPUS_PER_NODE=8 PER_DEVICE_TRAIN_BATCH_SIZE=1 \
 MODEL=checkpoints/stage1 DATA=data/stage2.json IMAGE_FOLDER=data/images \
 OUTPUT=checkpoints/stage2 bash scripts/stage2_realvr.sh
 ```
