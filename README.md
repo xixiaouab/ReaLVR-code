@@ -10,6 +10,8 @@
 
 ### Rethinking Latent Visual Reasoning<br>Grounding Latent Reasoning in Visual Evidence
 
+**ICLR 2027**
+
 *“Reasoning like humans. Grounded in what you see.”*
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv%3A2609.34563-3b6284?style=flat-square)](https://arxiv.org/abs/2609.34563)
